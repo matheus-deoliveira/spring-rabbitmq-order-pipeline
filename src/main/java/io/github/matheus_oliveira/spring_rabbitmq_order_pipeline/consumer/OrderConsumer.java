@@ -19,23 +19,23 @@ public class OrderConsumer {
 
         Order order = repository.findById(orderMessage.getId()).orElseThrow();
 
-        // Checa idempotência
+        // Idempotency check
         if ("PROCESSED".equals(order.getStatus())) {
             System.out.println("-> [IDEMPOTÊNCIA] Pedido " + order.getId() + " já processado anteriormente. Ignorando mensagem duplicada.");
-            return; // Encerra o método sem lançar erro, o RabbitMQ descarta a mensagem.
+            return; // Returning normally acknowledges the message, so RabbitMQ removes it.
         }
         
-        // Simulação de falha: Se o produto tiver "erro" no nome, lançamos uma exceção
+        // Simulated failure: a product name containing "erro" throws an exception
         if (orderMessage.getProduct().toLowerCase().contains("erro")) {
             System.err.println("-> Falha simulada ao processar pedido ID: " + orderMessage.getId() + ". Lançando exceção...");
             throw new RuntimeException("Erro catastrófico no banco de dados ou API externa!");
         }
         
-        // Simula um processamento demorado
+        // Simulate slow processing
         System.out.println("-> Iniciando processamento pesado do Pedido ID: " + order.getId());
-        Thread.sleep(3000); // Simulando a lentidão da regra de negócio
+        Thread.sleep(3000); // Stands in for the business rule
 
-        // Atualiza o status no banco de dados
+        // Update the status in the database
         order.setStatus("PROCESSED");
         repository.save(order);
 

@@ -13,12 +13,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-    // Fila principal
+    // Main queue
     public static final String QUEUE_NAME = "order.created.queue";
     public static final String EXCHANGE_NAME = "order.exchange";
     public static final String ROUTING_KEY = "order.created.key";
 
-    // Fila morta (DLQ)
+    // Dead-letter queue (DLQ)
     public static final String DLQ_NAME = "order.created.dlq";
     public static final String DLX_NAME = "order.dlx";
 

@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 @Data 
 @Entity
-@Table(name = "orders") // "order" é palavra reservada no Postgres
+@Table(name = "orders") // "order" is a reserved word in Postgres
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
