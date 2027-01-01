@@ -14,11 +14,11 @@ public class OrderService {
     private final RabbitTemplate rabbitTemplate;
 
     public Order createOrder(Order order) {
-        // Define status inicial e salva no banco
+        // Set the initial status and save
         order.setStatus("PENDING");
         Order savedOrder = _orderRepository.save(order);
 
-        // Envia para a fila do RabbitMQ
+        // Publish to the RabbitMQ exchange
         rabbitTemplate.convertAndSend(
                 RabbitMQConfig.EXCHANGE_NAME,
                 RabbitMQConfig.ROUTING_KEY,
